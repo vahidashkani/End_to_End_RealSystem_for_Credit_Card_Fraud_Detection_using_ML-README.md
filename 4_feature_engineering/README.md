@@ -20,11 +20,6 @@ A ratio above 1 indicates spending above the recorded average. A high ratio may 
 ## Project structure
 
 ```text
-CreditCardFraudDetection/
-├── generate_dataset.py
-├── train_baseline.py
-├── inference_api.py
-├── feature_engineering.py
 ├── utils/
 │   ├── __init__.py
 │   └── feature_engineering_utils.py
@@ -169,12 +164,4 @@ enhanced = apply_feature_engineering(transaction_data=transactions)
 ```
 
 Omit `save_path` to return the transformed DataFrame without writing a file. Supply `save_path='data/enhanced.csv'` to export it. The source DataFrame is not modified. The updated utility uses `transaction_data` and `save_path`; callers using the old `df` or `output_filepath` keyword arguments must be updated.
-
-## Next stage: model comparison
-
-Train a feature-enhanced classifier using all nine predictors and compare it against the original eight-feature baseline. Update the training feature selection to include `amount_ratio` as a numerical predictor; simply passing the enhanced CSV to a script with a fixed eight-feature schema may not use the new feature. Keep the same train/test partition, seed and evaluation protocol for a fair comparison. Compare precision, recall, F1, ROC-AUC, average precision and business metrics. Use validation data for model or threshold selection and reserve the test set for final evaluation.
-
-For deployment, apply the same transformation to incoming transactions before prediction, preferably inside the saved preprocessing pipeline. The existing eight-feature inference API does not automatically support a nine-feature model.
-
- expected dimensions and examples in this README describe the supplied scripts; they are not measured results from an executed dataset.
 
