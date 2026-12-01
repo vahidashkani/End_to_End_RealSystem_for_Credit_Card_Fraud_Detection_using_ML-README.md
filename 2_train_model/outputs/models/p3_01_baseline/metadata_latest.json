@@ -1,0 +1,39 @@
+{
+  "version": "p3_01_baseline",
+  "model_params": {
+    "C": 1.0,
+    "max_iter": 5000,
+    "random_state": 42,
+    "class_weight": "balanced",
+    "solver": "lbfgs"
+  },
+  "feature_names": [
+    "transaction_amount",
+    "transaction_hour",
+    "days_since_last_txn",
+    "avg_transaction_amount",
+    "transaction_count_24h",
+    "merchant_category",
+    "card_present",
+    "international"
+  ],
+  "numerical_cols": [
+    "transaction_amount",
+    "transaction_hour",
+    "days_since_last_txn",
+    "avg_transaction_amount",
+    "transaction_count_24h"
+  ],
+  "categorical_cols": [
+    "merchant_category",
+    "card_present",
+    "international"
+  ],
+  "input_csv": "/Users/vahid/Fraud_Detection/data/credit_card_transactions_latest.csv",
+  "train_size": 7000,
+  "test_size": 3000,
+  "train_fraud_rate": 0.029857142857142856,
+  "test_fraud_rate": 0.029666666666666668,
+  "threshold": 0.5,
+  "timestamp_utc": "20261201_212748_482607"
+}
