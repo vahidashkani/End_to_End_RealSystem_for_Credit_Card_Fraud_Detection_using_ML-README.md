@@ -191,20 +191,3 @@ y = df["is_fraud"]
 
 Use the appropriate path if you selected a different output directory.
 
-## 9. Recommended machine learning workflow
-
-- Perform exploratory data analysis and inspect class imbalance.
-- Create stratified training, validation, and test splits.
-- Encode categorical features and scale numerical features where appropriate.
-- Fit preprocessing and any resampling only on training data to avoid leakage.
-- Train baseline models such as logistic regression, random forest, or gradient boosting.
-- Evaluate using precision, recall, F1-score, PR-AUC, ROC-AUC, and a confusion matrix. Accuracy alone is insufficient for this imbalanced dataset.
-- Select decision thresholds using validation data and reserve the test set for final evaluation.
-
-## 10. Reproducibility and limitations
-
-The script uses a fixed NumPy random seed of 42 and a fixed shuffle seed. Repeated standalone executions in the same compatible software environment should produce identical dataset contents, with different timestamped filenames. Pin dependency versions for stronger reproducibility.
-
-This is an educational synthetic dataset. Features are sampled from predefined distributions rather than derived from actual customer histories. Label noise deliberately introduces incorrect labels. The dataset does not model evolving fraud behavior, customer identities, or chronological transaction sequences. Performance on this dataset does not establish performance on real financial transactions.
-
-The script generates data only; it does not train a model, produce plots, or create train/test splits.
